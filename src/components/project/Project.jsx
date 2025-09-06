@@ -1,61 +1,61 @@
 "use client";
 
 import { Tabs } from "./Tabs";
+import atlantis from '../../assets/atlantis.png'
+import clix from '../../assets/clix.png'
+import zence from '../../assets/zence.png'
+import blog from '../../assets/blog.png'
+import natkhat from '../../assets/natkhat.png'
 
 export default function Project() {
   const tabs = [
     {
-      title: "Product",
-      value: "product",
+      title: "Atlantis",
+      value: "atlantis",
       content: (
         <div
-          className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-xl md:text-4xl font-bold text-white bg-gradient-to-br from-purple-700 to-violet-900">
-          <p>Product Tab</p>
-          <DummyContent />
+          className="w-full relative h-full rounded-2xl p-2 text-xl md:text-4xl font-bold text-white shadow">
+             <img src={atlantis} alt="" className="w-full h-full" />
         </div>
       ),
     },
     {
-      title: "Services",
-      value: "services",
+      title: "Clix",
+      value: "Clix",
       content: (
         <div
-          className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-xl md:text-4xl font-bold text-white bg-gradient-to-br from-purple-700 to-violet-900">
-          <p>Services tab</p>
-          <DummyContent />
+          className="w-full overflow-hidden relative h-full rounded-2xl p-2 text-xl md:text-4xl font-bold text-white shadow">
+          <img src={clix} alt="" className="w-full h-full" />
         </div>
       ),
     },
     {
-      title: "Playground",
-      value: "playground",
+      title: "Zence CRM",
+      value: "Zence CRM",
       content: (
         <div
-          className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-xl md:text-4xl font-bold text-white bg-gradient-to-br from-purple-700 to-violet-900">
-          <p>Playground tab</p>
-          <DummyContent />
+          className="w-full overflow-hidden relative h-full rounded-2xl p-2 text-xl md:text-4xl font-bold text-white shadow">
+           <img src={zence} alt="" className="w-full h-full" />
         </div>
       ),
     },
     {
-      title: "Content",
-      value: "content",
+      title: "Blog web App",
+      value: "Blog",
       content: (
         <div
-          className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-xl md:text-4xl font-bold text-white bg-gradient-to-br from-purple-700 to-violet-900">
-          <p>Content tab</p>
-          <DummyContent />
+          className="w-full overflow-hidden relative h-full rounded-2xl p-2 text-xl md:text-4xl font-bold text-white shadow">
+           <img src={blog} alt="" className="w-full h-full" />
         </div>
       ),
     },
     {
-      title: "Random",
-      value: "random",
+      title: "Natkhat",
+      value: "Natkhat",
       content: (
         <div
-          className="w-full overflow-hidden relative h-full rounded-2xl p-10 text-xl md:text-4xl font-bold text-white bg-gradient-to-br from-purple-700 to-violet-900">
-          <p>Random tab</p>
-          <DummyContent />
+          className="w-full overflow-hidden relative h-full rounded-2xl p-2 text-xl md:text-4xl font-bold text-white shadow">
+           <img src={natkhat} alt="" className="w-full h-full" />
         </div>
       ),
     },
@@ -63,19 +63,9 @@ export default function Project() {
 
   return (
     <div
-      className="h-[20rem] md:h-[40rem] [perspective:1000px] relative b flex flex-col max-w-5xl mx-auto w-full  items-start justify-start my-40">
+      className="h-[20rem] md:h-[50rem] px-10 md:px-10 lg:px-0 [perspective:1000px] relative b flex flex-col max-w-7xl mx-auto w-full  items-start justify-start my-40" id="work">
+        <h1 className="mb-10 text-5xl">My Work</h1>
       <Tabs tabs={tabs} />
     </div>
   );
 }
-
-const DummyContent = () => {
-  return (
-    <img
-      src="/linear.webp"
-      alt="dummy image"
-      width="1000"
-      height="1000"
-      className="object-cover object-left-top h-[60%]  md:h-[90%] absolute -bottom-10 inset-x-0 w-[90%] rounded-xl mx-auto" />
-  );
-};

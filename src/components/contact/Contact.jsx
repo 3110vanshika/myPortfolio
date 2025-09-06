@@ -5,7 +5,8 @@ import { GithubIcon, Instagram, Linkedin } from "lucide-react";
 
 export default function Contact() {
     return (
-        <HeroHighlight>
+        <div id="contact">
+            <HeroHighlight>
             {/* Center Content */}
             <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -23,9 +24,9 @@ export default function Contact() {
             <div className="mt-5 text-center flex flex-col sm:flex-row items-center justify-center gap-3 text-lg">
                 {/* Social Icons */}
                 <div className="flex items-center gap-3">
-                    <Instagram />
-                    <Linkedin />
-                    <GithubIcon />
+                    <a href="" target="_blank" className=""><Instagram /></a>
+                    <a href="https://www.linkedin.com/in/vanshikatomar/" target="_blank" className=""><Linkedin /></a>
+                    <a href="https://github.com/" target="_blank" className=""> <GithubIcon /></a>
                 </div>
 
                 {/* Mail Text */}
@@ -42,5 +43,6 @@ export default function Contact() {
                 © 2024 - {new Date().getFullYear()} Vanshika Tomar. All rights reserved.
             </footer>
         </HeroHighlight>
+        </div>
     );
 }

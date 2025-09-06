@@ -15,22 +15,42 @@ import { useState } from "react";
 export default function Navigation() {
   const navItems = [
     { name: "About", link: "#about" },
-    { name: "Work", link: "#Work" },
+    { name: "Work", link: "#work" },
     { name: "Contact", link: "#contact" },
   ];
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // ✅ Smooth scroll handler
+  const handleScroll = (e, link) => {
+    e.preventDefault();
+    const section = document.querySelector(link);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <div className="relative w-full my-5">
       <Navbar>
-        {/* Desktop Navigation (hidden on small screens) */}
+        {/* Desktop Navigation */}
         <NavBody className="hidden sm:flex items-center justify-between w-full px-6">
           <NavbarLogo />
-          <NavItems items={navItems} />
+          <div className="flex gap-6">
+            {navItems.map((item, idx) => (
+              <button
+                key={`desktop-link-${idx}`}
+                onClick={(e) => handleScroll(e, item.link)}
+                className="text-neutral-600 dark:text-neutral-300 hover:text-black dark:hover:text-white"
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
         </NavBody>
 
-        {/* Mobile Navigation (hidden on md and larger) */}
+        {/* Mobile Navigation */}
         <MobileNav className="flex sm:hidden">
           <MobileNavHeader>
             <NavbarLogo />
@@ -45,14 +65,13 @@ export default function Navigation() {
             onClose={() => setIsMobileMenuOpen(false)}
           >
             {navItems.map((item, idx) => (
-              <a
+              <button
                 key={`mobile-link-${idx}`}
-                href={item.link}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="relative text-neutral-600 dark:text-neutral-300"
+                onClick={(e) => handleScroll(e, item.link)}
+                className="relative text-neutral-600 dark:text-neutral-300 block"
               >
-                <span className="block">{item.name}</span>
-              </a>
+                {item.name}
+              </button>
             ))}
           </MobileNavMenu>
         </MobileNav>
